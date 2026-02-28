@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkyBooker - Airline Ticket Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7fb;
+        }
+
+        header {
+            background: #0a3d62;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #1e90ff;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0c7cd5;
+        }
+
+        .results {
+            margin-top: 20px;
+        }
+
+        .flight-card {
+            background: #eef5ff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    ✈️ SkyBooker - Airline Ticket Booking
+</header>
+
+<div class="container">
+    <h2>Search Flights</h2>
+
+    <div class="form-group">
+        <label>From</label>
+        <input type="text" id="from" placeholder="City or Airport">
+    </div>
+
+    <div class="form-group">
+        <label>To</label>
+        <input type="text" id="to" placeholder="City or Airport">
+    </div>
+
+    <div class="form-group">
+        <label>Departure Date</label>
+        <input type="date" id="date">
+    </div>
+
+    <div class="form-group">
+        <label>Passengers</label>
+        <select id="passengers">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+        </select>
+    </div>
+
+    <button onclick="searchFlights()">Search Flights</button>
+
+    <div class="results" id="results"></div>
+</div>
+
+<script>
+function searchFlights() {
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+    let date = document.getElementById("date").value;
+    let passengers = document.getElementById("passengers").value;
+
+    if (!from || !to || !date) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let resultsDiv = document.getElementById("results");
+    resultsDiv.innerHTML = "<h3>Available Flights</h3>";
+
+    // Demo flight data
+    let flights = [
+        { airline: "SkyJet Airlines", time: "08:00 AM", price: 120 },
+        { airline: "Global Air", time: "01:30 PM", price: 150 },
+        { airline: "FlyHigh Airways", time: "07:45 PM", price: 180 }
+    ];
+
+    flights.forEach(flight => {
+        resultsDiv.innerHTML += `
+            <div class="flight-card">
+                <strong>${flight.airline}</strong><br>
+                ${from} → ${to}<br>
+                Departure: ${date} at ${flight.time}<br>
+                Passengers: ${passengers}<br>
+                Price: $${flight.price * passengers}
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
